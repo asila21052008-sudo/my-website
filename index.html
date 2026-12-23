@@ -69,4 +69,35 @@ table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px soli
 <div id="success" class="page"><div class="center"><div class="icon" style="background:green;width:70px;height:70px;font-size:35px">✓</div><h1>Vote Recorded!</h1><p>Thank you for voting, Asila.<br>Your vote has been submitted successfully.</p><br><button class="btn" style="width:200px" onclick="show('results')">View Results</button><br><br><button class="btn2" onclick="show('dashboard')">Back to Dashboard</button></div></div>
 
 <!-- 7 RESULTS -->
-<div id="results" class="page"><div class="center"><h2>Election Results</h2><p>Student Council Election 2024</p><br><table><tr><th>Candidate</th><th>Votes</th><th>%</th></tr><tbody id="resultTable"></tbody></table><p style="margin-top:10px"><b id="totalVotes"></b></p></div></div
+<div id="results" class="page"><div class="center"><h2>Election Results</h2><p>Student Council Election 2024</p><br><table><tr><th>Candidate</th><th>Votes</th><th>%</th></tr><tbody id="resultTable"></tbody></table><p style="margin-top:10px"><b id="totalVotes"></b></p></div></div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="page"><div style="max-width:400px;margin:auto" class="center"><div class="icon">🛡️</div><h2>Admin Login</h2><div style="text-align:left"><label>Admin Email</label><input id="aEmail" placeholder="admin@gmail.com"><label>Admin ID</label><input id="aId" placeholder="admin"><label>Password</label><input id="aPass" type="password" placeholder="admin123"></div><button class="btn" onclick="adminLogin()">Admin Login</button><p class="small">Demo : Email - admin@gmail.com / ID - admin / Pass - admin123</p></div></div>
+
+<!-- 8 ADMIN DASHBOARD - Logout -->
+<div id="admin" class="page"><h2>Admin Dashboard 🛡️</h2><p>Admin Email : admin@gmail.com</p><div class="box" style="justify-content:flex-start"><div class="card"><b style="font-size:22px" id="aVoters">1</b><br>Total Voters</div><div class="card"><b style="font-size:22px" id="aVotes">0</b><br>Votes Cast</div><div class="card"><b style="font-size:22px">3</b><br>Candidates</div></div><h3 style="margin-top:18px">All Voters</h3><table><tr><th>Voter ID</th><th>Name</th><th>Email</th><th>Status</th></tr><tbody id="adminTable"></tbody></table><br><button class="btnLogout" onclick="logout()">Logout</button></div>
+
+<div class="footer">© E-Voting System - A Basic Student Project | Submitted By : Asila</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem('evoting_users_v2')||'[{"name":"Asila","id":"12345","pass":"12345","email":"asila@gmail.com"}]');
+let votes = JSON.parse(localStorage.getItem('evoting_votes_v2')||'{"Ayesha Banu":0,"Ayesha Fathima":0,"Ayesha Rahman":0}');
+let votedUsers = JSON.parse(localStorage.getItem('evoting_voted_v2')||'[]');
+let currentUser=null, selected="";
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0); if(id=='results') loadResults(); if(id=='admin') loadAdmin();}
+function save(){localStorage.setItem('evoting_users_v2',JSON.stringify(users));localStorage.setItem('evoting_votes_v2',JSON.stringify(votes));localStorage.setItem('evoting_voted_v2',JSON.stringify(votedUsers));}
+function updateDashboard(){if(!currentUser) return; document.getElementById('uName').innerText=currentUser.name; document.getElementById('uId').innerText=currentUser.id; document.getElementById('uEmail').innerText=currentUser.email; document.getElementById('pName').innerText=currentUser.name; document.getElementById('pId').innerText=currentUser.id; document.getElementById('pEmail').innerText=currentUser.email; let st = votedUsers.includes(currentUser.id) ? 'Voted ✅' : 'Not Voted 🟠'; document.getElementById('uStatus').innerText=st; document.getElementById('pStatus').innerText=st;}
+function doSignup(){let n=document.getElementById('sName').value.trim(), id=document.getElementById('sId').value.trim(), e=document.getElementById('sEmail').value.trim(), p=document.getElementById('sPass').value.trim(); if(!n||!id||!p) return alert('Fill all fields!'); users.push({name:n,id:id,pass:p,email:e}); save(); alert('Account Created Successfully!'); show('login');}
+function doLogin(){let id=document.getElementById('lId').value.trim(), p=document.getElementById('lPass').value.trim(); let u=users.find(x=>x.id==id && x.pass==p); if(!u) return alert('Wrong Voter ID or Password! Try 12345 / 12345'); currentUser=u; updateDashboard(); alert('Welcome '+u.name+'!'); show('dashboard');}
+function googleLogin(){ currentUser=users[0]; updateDashboard(); alert('Logged in with Google as '+currentUser.name); show('dashboard'); }
+function logout(){currentUser=null; alert('Logged Out Successfully!'); show('home');}
+function doForgot(){let e=document.getElementById('fEmail').value; if(!e) return alert('Enter Email'); alert('Reset link sent to '+e); show('login');}
+function pick(n){selected=n; document.querySelectorAll('input[name="vote"]').forEach(r=>{if(r.value==n) r.checked=true});}
+function submitVote(){ if(!currentUser) return alert('Please Login First!'); if(votedUsers.includes(currentUser.id)) return alert('You already voted!'); if(!selected) return alert('Please select one candidate!'); if(confirm('Confirm vote for '+selected+' ?')){ votes[selected]++; votedUsers.push(currentUser.id); save(); updateDashboard(); show('success'); }}
+function loadResults(){let total=Object.values(votes).reduce((a,b)=>a+b,0); let html=""; let sorted=Object.entries(votes).sort((a,b)=>b[1]-a[1]); sorted.forEach(([name,count],i)=>{let per= total==0?0:Math.round(count/total*100); html+=`<tr><td>${i==0 && total>0?'🏆 ':''}${name}</td><td>${count}</td><td>${per}% ${i==0 && total>0?'- Winner':''}</td></tr>`}); document.getElementById('resultTable').innerHTML=html; document.getElementById('totalVotes').innerText='Total Votes : '+total;}
+function adminLogin(){let email=document.getElementById('aEmail').value.trim(), id=document.getElementById('aId').value.trim(), p=document.getElementById('aPass').value.trim(); if(email=='admin@gmail.com' && id=='admin' && p=='admin123'){show('admin');} else alert('Wrong Admin! Use admin@gmail.com / admin / admin123');}
+function loadAdmin(){document.getElementById('aVoters').innerText=users.length; document.getElementById('aVotes').innerText=votedUsers.length; let h=""; users.forEach(u=>{h+=`<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${votedUsers.includes(u.id)?'Voted':'Not Voted'}</td></tr>`}); document.getElementById('adminTable').innerHTML=h;}
+loadResults();
+</script>
+</body>
+</html>
