@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>E-Voting System - Full Project</title>
+<title>E-Voting System</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
@@ -13,7 +13,9 @@ body{background:#eef4ff}
 h1{color:#002a7a;font-size:32px} h2{color:#002a7a} p{color:#555;margin:8px 0}
 input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:5px 0 12px}
 .btn{background:#0056c8;color:#fff;padding:12px;border:none;border-radius:8px;width:100%;cursor:pointer;font-weight:bold;font-size:16px;margin-top:8px}
-.btn2{background:#fff;color:#0056c8;padding:10px 20px;border:1px solid #0056c8;border-radius:8px;cursor:pointer;display:inline-block}
+.btn2{background:#fff;color:#0056c8;padding:10px 20px;border:1px solid #0056c8;border-radius:8px;cursor:pointer}
+.btnGoogle{background:#fff;color:#333;padding:12px;border:1px solid #ccc;border-radius:8px;width:100%;cursor:pointer;font-weight:bold;margin-top:8px}
+.btnLogout{background:#dc3545;color:#fff;padding:12px 25px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;margin-top:15px}
 .center{text-align:center} .card{border:1px solid #ddd;border-radius:10px;padding:14px;text-align:center;width:150px}
 .box{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px solid #ddd;padding:9px;text-align:left} th{background:#eef4ff}
@@ -21,85 +23,50 @@ table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px soli
 .icon{width:55px;height:55px;background:#0056c8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:10px auto}
 .footer{background:#003a8c;color:#fff;text-align:center;padding:10px;border-radius:10px;margin:0 12px 12px;font-size:13px}
 .status{background:#fff3cd;padding:12px;border-radius:8px;margin-top:10px}
+.divider{display:flex;align-items:center;gap:10px;color:#888;font-size:13px;margin:12px 0}
+.divider:before,.divider:after{content:"";flex:1;border-top:1px solid #ddd}
 </style>
 </head>
 <body>
+<div class="header"><b onclick="show('home')" style="cursor:pointer">🗳️ E-Voting System</b><div><a onclick="show('home')">Home</a><a onclick="show('login')">Login</a><a onclick="show('signup')">Sign Up</a><a onclick="show('results')">Results</a><a onclick="show('adminLogin')">Admin</a></div></div>
 
-<div class="header"><b onclick="show('home')" style="cursor:pointer">🗳️ E-Voting</b><div><a onclick="show('home')">Home</a><a onclick="show('login')">Login</a><a onclick="show('signup')">Sign Up</a><a onclick="show('results')">Results</a><a onclick="show('adminLogin')">Admin</a></div></div>
-
-<!-- HOME -->
+<!-- 1 HOME -->
 <div id="home" class="page active"><div class="center"><h1>Vote Online.<br>Vote Securely.</h1><p>Your Vote, Your Right!<br>Cast your vote from anywhere, anytime.</p><br><button class="btn" style="width:150px" onclick="show('login')">Vote Now</button> <button class="btn2" onclick="show('results')">View Results</button>
 <h3 style="margin-top:25px;color:#002a7a">Our Features</h3><div class="box"><div class="card">🔒<br><b>Secure Voting</b><br><small>100% Safe</small></div><div class="card">🖱️<br><b>Easy to Use</b><br><small>Simple Steps</small></div><div class="card">⏱️<br><b>Fast Result</b><br><small>Live Count</small></div><div class="card">🌐<br><b>Anywhere</b><br><small>Vote From Home</small></div></div>
 <h3 style="margin-top:22px;color:#002a7a">How to Vote</h3><p>1. Login → 2. Select Candidate → 3. Submit Vote</p>
 <div style="background:#eef4ff;padding:14px;border-radius:10px;margin-top:12px"><b>Upcoming Election : Student Council Election 2024</b><br><small>Date : 25 Dec 2026 | Time : 9 AM - 5 PM</small></div></div></div>
 
-<!-- LOGIN -->
-<div id="login" class="page"><div style="max-width:400px;margin:auto" class="center"><div class="icon">👤</div><h2>Welcome Back</h2><p>Login to your account</p><div style="text-align:left;margin-top:12px"><label>Voter ID</label><input id="lId" placeholder="Enter your Voter ID"><label>Password</label><input id="lPass" type="password" placeholder="Enter password"><div style="display:flex;justify-content:space-between" class="small"><span>Remember me</span><span class="link" onclick="show('forgot')">Forgot Password?</span></div><button class="btn" onclick="doLogin()">Login</button><p class="small center" style="margin-top:10px">Don't have account? <span class="link" onclick="show('signup')">Sign Up</span></p><p class="small center">Demo Login : ID - <b>12345</b> Pass - <b>12345</b> Name - <b>Asila</b></p></div></div></div>
+<!-- 2 LOGIN - Forgot + Google + Signup -->
+<div id="login" class="page"><div style="max-width:400px;margin:auto" class="center"><div class="icon">👤</div><h2>Welcome Back</h2><p>Login to your account</p><div style="text-align:left;margin-top:12px"><label>Voter ID</label><input id="lId" placeholder="Enter your Voter ID"><label>Password</label><input id="lPass" type="password" placeholder="Enter password"><div style="text-align:right" class="small"><span class="link" onclick="show('forgot')">Forgot Password?</span></div><button class="btn" onclick="doLogin()">Login</button><div class="divider">OR</div><button class="btnGoogle" onclick="googleLogin()">G &nbsp; Continue with Google</button><p class="small center" style="margin-top:12px">Don't have an account? <span class="link" onclick="show('signup')">Sign Up</span></p><p class="small center">Demo : ID - <b>12345</b> Pass - <b>12345</b> Name - <b>Asila</b></p></div></div></div>
 
-<!-- SIGNUP -->
-<div id="signup" class="page"><div style="max-width:400px;margin:auto"><h2 class="center">Create Account</h2><p class="center">Register as a new voter</p><br><label>Full Name</label><input id="sName" placeholder="Enter your name"><label>Voter ID</label><input id="sId" placeholder="Enter Voter ID"><label>Email</label><input id="sEmail" placeholder="Enter email"><label>Password</label><input id="sPass" type="password" placeholder="Create password"><button class="btn" onclick="doSignup()">Create Account</button><p class="small center" style="margin-top:10px">Already have account? <span class="link" onclick="show('login')">Login</span></p></div></div>
+<!-- 3 SIGNUP -->
+<div id="signup" class="page"><div style="max-width:400px;margin:auto"><h2 class="center">Create Account</h2><p class="center">Register as a new voter</p><br><label>Full Name</label><input id="sName" placeholder="Enter your name"><label>Voter ID</label><input id="sId" placeholder="Enter Voter ID"><label>Email</label><input id="sEmail" placeholder="Enter email"><label>Password</label><input id="sPass" type="password" placeholder="Create password"><button class="btn" onclick="doSignup()">Create Account</button><div class="divider">OR</div><button class="btnGoogle" onclick="googleLogin()">G &nbsp; Continue with Google</button><p class="small center" style="margin-top:10px">Already have account? <span class="link" onclick="show('login')">Login</span></p></div></div>
 
 <!-- FORGOT -->
 <div id="forgot" class="page"><div style="max-width:400px;margin:auto" class="center"><div class="icon">🔑</div><h2>Forgot Password?</h2><p>Enter your registered email to reset password.</p><div style="text-align:left;margin-top:12px"><label>Registered Email</label><input id="fEmail" placeholder="Enter your email"></div><button class="btn" onclick="doForgot()">Send Reset Link</button><p class="small" style="margin-top:10px"><span class="link" onclick="show('login')">← Back to Login</span></p></div></div>
 
-<!-- DASHBOARD - MAIN -->
+<!-- 4 USER DASHBOARD - Logout -->
 <div id="dashboard" class="page">
 <h2>Welcome, <span id="uName">Asila</span> 👋</h2>
 <p>Voter ID : <span id="uId">12345</span> | Email : <span id="uEmail">asila@gmail.com</span></p>
 <div class="status">Status : <b id="uStatus">Not Voted 🟠</b> | Election : <b>Live 🟢</b></div>
-<br>
-<button class="btn" style="width:220px" onclick="show('vote')">Go to Voting Page →</button>
+<br><button class="btn" style="width:220px" onclick="show('vote')">Go to Voting Page →</button>
 <h3 style="margin-top:20px">Quick Links</h3>
 <div class="box" style="justify-content:flex-start">
 <div class="card" onclick="show('vote')" style="cursor:pointer">🗳️<br><b>Vote Now</b><br><small>Cast Vote</small></div>
 <div class="card" onclick="show('results')" style="cursor:pointer">📊<br><b>View Results</b><br><small>Live Count</small></div>
 <div class="card" onclick="show('profile')" style="cursor:pointer">👤<br><b>My Profile</b><br><small>View Details</small></div>
-</div>
-<br>
-<button class="btn2" onclick="logout()">Logout</button>
+</div><br><button class="btnLogout" onclick="logout()">Logout</button>
 </div>
 
 <!-- PROFILE -->
-<div id="profile" class="page"><div style="max-width:400px;margin:auto"><h2 class="center">My Profile</h2><br><p><b>Name:</b> <span id="pName">Asila</span></p><p><b>Voter ID:</b> <span id="pId">12345</span></p><p><b>Email:</b> <span id="pEmail">asila@gmail.com</span></p><p><b>Status:</b> <span id="pStatus">Not Voted</span></p><br><button class="btn" onclick="show('dashboard')">Back to Dashboard</button></div></div>
+<div id="profile" class="page"><div style="max-width:400px;margin:auto"><h2 class="center">My Profile</h2><br><p><b>Name:</b> <span id="pName">Asila</span></p><p><b>Voter ID:</b> <span id="pId">12345</span></p><p><b>Email:</b> <span id="pEmail">asila@gmail.com</span></p><p><b>Status:</b> <span id="pStatus">Not Voted</span></p><br><button class="btn" onclick="show('dashboard')">Back to Dashboard</button><br><br><button class="btnLogout" onclick="logout()">Logout</button></div></div>
 
-<!-- VOTE -->
+<!-- 5 VOTE -->
 <div id="vote" class="page"><h2>Cast Your Vote</h2><p>Election : Student Council Election 2024</p><div class="box" style="justify-content:flex-start"><div class="card"><div class="icon" style="background:#4a90e2">A</div><b>Ayesha Banu</b><br><small>Party : ABC</small><br><br><input type="radio" name="vote" value="Ayesha Banu" style="width:auto"> Select<br><button class="btn" onclick="pick('Ayesha Banu')">Vote</button></div><div class="card"><div class="icon" style="background:#e87aa0">A</div><b>Ayesha Fathima</b><br><small>Party : XYZ</small><br><br><input type="radio" name="vote" value="Ayesha Fathima" style="width:auto"> Select<br><button class="btn" onclick="pick('Ayesha Fathima')">Vote</button></div><div class="card"><div class="icon" style="background:#6fbf7a">A</div><b>Ayesha Rahman</b><br><small>Party : PQR</small><br><br><input type="radio" name="vote" value="Ayesha Rahman" style="width:auto"> Select<br><button class="btn" onclick="pick('Ayesha Rahman')">Vote</button></div></div><button class="btn" style="max-width:300px;margin-top:15px" onclick="submitVote()">Submit Vote</button></div>
 
-<!-- SUCCESS -->
+<!-- 6 SUCCESS -->
 <div id="success" class="page"><div class="center"><div class="icon" style="background:green;width:70px;height:70px;font-size:35px">✓</div><h1>Vote Recorded!</h1><p>Thank you for voting, Asila.<br>Your vote has been submitted successfully.</p><br><button class="btn" style="width:200px" onclick="show('results')">View Results</button><br><br><button class="btn2" onclick="show('dashboard')">Back to Dashboard</button></div></div>
 
-<!-- RESULTS -->
-<div id="results" class="page"><div class="center"><h2>Election Results</h2><p>Student Council Election 2024</p><br><table><tr><th>Candidate</th><th>Votes</th><th>%</th></tr><tbody id="resultTable"></tbody></table><p style="margin-top:10px"><b id="totalVotes"></b></p></div></div>
-
-<!-- ADMIN LOGIN -->
-<div id="adminLogin" class="page"><div style="max-width:400px;margin:auto" class="center"><div class="icon">🛡️</div><h2>Admin Login</h2><div style="text-align:left"><label>Admin Email</label><input id="aEmail" placeholder="admin@gmail.com"><label>Admin ID</label><input id="aId" placeholder="admin"><label>Password</label><input id="aPass" type="password" placeholder="admin123"></div><button class="btn" onclick="adminLogin()">Admin Login</button><p class="small">Demo : Email - admin@gmail.com / ID - admin / Pass - admin123</p></div></div>
-
-<!-- ADMIN DASHBOARD -->
-<div id="admin" class="page"><h2>Admin Dashboard 🛡️</h2><p>Admin Email : admin@gmail.com</p><div class="box" style="justify-content:flex-start"><div class="card"><b style="font-size:22px" id="aVoters">1</b><br>Total Voters</div><div class="card"><b style="font-size:22px" id="aVotes">0</b><br>Votes Cast</div><div class="card"><b style="font-size:22px">3</b><br>Candidates</div></div><h3 style="margin-top:18px">All Voters</h3><table><tr><th>Voter ID</th><th>Name</th><th>Email</th><th>Status</th></tr><tbody id="adminTable"></tbody></table><br><button class="btn2" onclick="show('home')">Logout</button></div>
-
-<div class="footer">© E-Voting System - A Basic Student Project | Submitted By : Asila</div>
-
-<script>
-let users = JSON.parse(localStorage.getItem('evoting_users_v2')||'[{"name":"Asila","id":"12345","pass":"12345","email":"asila@gmail.com"}]');
-let votes = JSON.parse(localStorage.getItem('evoting_votes_v2')||'{"Ayesha Banu":0,"Ayesha Fathima":0,"Ayesha Rahman":0}');
-let votedUsers = JSON.parse(localStorage.getItem('evoting_voted_v2')||'[]');
-let currentUser=null, selected="";
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0); if(id=='results') loadResults(); if(id=='admin') loadAdmin();}
-function save(){localStorage.setItem('evoting_users_v2',JSON.stringify(users));localStorage.setItem('evoting_votes_v2',JSON.stringify(votes));localStorage.setItem('evoting_voted_v2',JSON.stringify(votedUsers));}
-function updateDashboard(){if(!currentUser) return; document.getElementById('uName').innerText=currentUser.name; document.getElementById('uId').innerText=currentUser.id; document.getElementById('uEmail').innerText=currentUser.email; document.getElementById('pName').innerText=currentUser.name; document.getElementById('pId').innerText=currentUser.id; document.getElementById('pEmail').innerText=currentUser.email; let st = votedUsers.includes(currentUser.id) ? 'Voted ✅' : 'Not Voted 🟠'; document.getElementById('uStatus').innerText=st; document.getElementById('pStatus').innerText=st;}
-function doSignup(){let n=document.getElementById('sName').value.trim(), id=document.getElementById('sId').value.trim(), e=document.getElementById('sEmail').value.trim(), p=document.getElementById('sPass').value.trim(); if(!n||!id||!p) return alert('Fill all fields!'); users.push({name:n,id:id,pass:p,email:e}); save(); alert('Account Created Successfully!'); show('login');}
-function doLogin(){let id=document.getElementById('lId').value.trim(), p=document.getElementById('lPass').value.trim(); let u=users.find(x=>x.id==id && x.pass==p); if(!u) return alert('Wrong Voter ID or Password! Try 12345 / 12345'); currentUser=u; updateDashboard(); alert('Welcome '+u.name+'!'); show('dashboard');}
-function logout(){currentUser=null; show('home');}
-function doForgot(){let e=document.getElementById('fEmail').value; if(!e) return alert('Enter Email'); alert('Reset link sent to '+e); show('login');}
-function pick(n){selected=n; document.querySelectorAll('input[name="vote"]').forEach(r=>{if(r.value==n) r.checked=true});}
-function submitVote(){ if(!currentUser) return alert('Please Login First!'); if(votedUsers.includes(currentUser.id)) return alert('You already voted!'); if(!selected) return alert('Please select one candidate!'); if(confirm('Confirm vote for '+selected+' ?')){ votes[selected]++; votedUsers.push(currentUser.id); save(); updateDashboard(); show('success'); }}
-function loadResults(){let total=Object.values(votes).reduce((a,b)=>a+b,0); let html=""; let sorted=Object.entries(votes).sort((a,b)=>b[1]-a[1]); sorted.forEach(([name,count],i)=>{let per= total==0?0:Math.round(count/total*100); html+=`<tr><td>${i==0 && total>0?'🏆 ':''}${name}</td><td>${count}</td><td>${per}% ${i==0 && total>0?'- Winner':''}</td></tr>`}); document.getElementById('resultTable').innerHTML=html; document.getElementById('totalVotes').innerText='Total Votes : '+total;}
-function adminLogin(){let email=document.getElementById('aEmail').value.trim(), id=document.getElementById('aId').value.trim(), p=document.getElementById('aPass').value.trim(); if(email=='admin@gmail.com' && id=='admin' && p=='admin123'){show('admin');} else alert('Wrong Admin! Use admin@gmail.com / admin / admin123');}
-function loadAdmin(){document.getElementById('aVoters').innerText=users.length; document.getElementById('aVotes').innerText=votedUsers.length; let h=""; users.forEach(u=>{h+=`<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${votedUsers.includes(u.id)?'Voted':'Not Voted'}</td></tr>`}); document.getElementById('adminTable').innerHTML=h;}
-loadResults();
-</script>
-</body>
-</html>
-    
-        
-
+<!-- 7 RESULTS -->
+<div id="results" class="page"><div class="center"><h2>Election Results</h2><p>Student Council Election 2024</p><br><table><tr><th>Candidate</th><th>Votes</th><th>%</th></tr><tbody id="resultTable"></tbody></table><p style="margin-top:10px"><b id="totalVotes"></b></p></div></div
